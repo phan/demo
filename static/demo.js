@@ -3008,7 +3008,8 @@ function initAstVisualization() {
 
         var code = editor.getValue();
         var astWrapper = document.getElementById('ast_dumper_source').innerText;
-        code = "?>" + code;
+        // No "?>" prefix here: ast\parse_code() starts outside PHP mode, so the
+        // prefix would be parsed as inline HTML and add an ECHO node at line 1.
 
         // Run AST dumper
         var contentsFragment = 'rawurldecode("' + encodeURIComponent(code) + '")';
@@ -3109,8 +3110,13 @@ function initAstVisualization() {
         disableButtons();
 
         var code = editor.getValue();
-        // Strip any existing PHP tags from user code
-        code = code.replace(/^<\?php\s*/i, '').replace(/\?>\s*$/i, '').trim();
+        // pib_eval() starts in PHP mode. Close it before the user's open tag
+        // instead of stripping the tag, so opcode line numbers match the editor.
+        if (/^\s*<\?php/i.test(code)) {
+            code = "?>" + code;
+        } else {
+            code = code.replace(/\?>\s*$/, '');
+        }
 
         combinedOutput = '';
         combinedHTMLOutput = '';
