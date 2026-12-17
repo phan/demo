@@ -138,7 +138,7 @@ To pin exact versions (offline builds): `PHP_VERSIONS="8.4.26 8.5.11" ./build-mu
 ### Phan
 
 ```bash
-PHAN_RELEASED_VERSIONS=("5.5.2" "6.0.8")   # last entry is the UI default
+PHAN_RELEASED_VERSIONS=("5.5.2" "6.0.11" "6.1.0")   # last entry is the UI default
 ```
 
 Then `./build-multi.sh` (downloads the phar, regenerates the manifest),

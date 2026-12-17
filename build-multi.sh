@@ -16,14 +16,14 @@ AST_VERSIONS=("1.1.2" "1.1.3" "1.1.4")
 
 # Phan versions - we'll build different combinations
 # Released versions
-PHAN_RELEASED_VERSIONS=("5.5.2" "6.0.11")
+PHAN_RELEASED_VERSIONS=("5.5.2" "6.0.11" "6.1.0")
 # For v6 dev, we'll build from git branches
 PHAN_V6_DEV_BRANCH="v6"  # v6 development is in v6 branch
 
 # Defaults preselected in the UI. Default Phan is the last entry of
 # PHAN_RELEASED_VERSIONS and default ast is the newest ast version that has a
 # build for DEFAULT_PHP_VERSION.
-DEFAULT_PHP_VERSION="8.5"
+DEFAULT_PHP_VERSION="8.6"
 
 # Everything above is the single source of truth for versions: build-multi.sh
 # writes manifest.json and static/demo.js populates the dropdowns from it.

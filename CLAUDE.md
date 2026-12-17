@@ -10,7 +10,7 @@ Phan-in-Browser is a web application that runs Phan (PHP static analyzer) and PH
 
 The project compiles:
 - PHP 8.1-8.6 (with minimal extensions: ast, vld, bcmath, ctype, filter, json, phar, mbstring, tokenizer)
-- Phan 5.5.2, 6.0.11, or v6-dev static analyzer (dynamically loaded .phar files)
+- Phan 5.5.2, 6.0.11, 6.1.0, or v6-dev static analyzer (dynamically loaded .phar files)
 - Custom C evaluation wrapper (`pib_eval.c`)
 
 into WebAssembly that runs in modern browsers (Firefox/Chrome, requires 4GB+ RAM).
@@ -23,7 +23,7 @@ The project now supports building multiple PHP and Phan version combinations. Us
 
 **Supported versions:**
 - PHP: branches 8.1 through 8.6, each at its latest release as resolved from php.net at build time
-- Phan: 5.5.2, 6.0.11, v6-dev (dynamically loaded)
+- Phan: 5.5.2, 6.0.11, 6.1.0, v6-dev (dynamically loaded)
 - php-ast: 1.1.2, 1.1.3, 1.1.4 (user-selectable where a build exists)
 
 **Single source of truth:** `build-multi.sh` is the only place versions are configured. It writes `manifest.json`, and `static/demo.js` populates the version dropdowns, defaults and ast constraints from that file at page load. `index.html` contains empty `<select>` elements only.
@@ -67,6 +67,7 @@ The multi-version build process (`build-multi.sh`):
 Phan .phar files are placed in the root directory and loaded dynamically at runtime:
    - `phan-5.5.2.phar`
    - `phan-6.0.11.phar`
+   - `phan-6.1.0.phar`
    - `phan-v6-dev.phar`
 
 **Note:** This creates 9 builds total:
@@ -151,9 +152,9 @@ After building, test locally by:
 
 All versions are configured in `build-multi.sh` only. Do not edit `index.html` or `static/demo.js` for a version change.
 
-**PHP** - `PHP_BRANCHES=("8.1" "8.2" "8.3" "8.4" "8.5" "8.6")`. Each branch's latest release is resolved from php.net at build time. `DEFAULT_PHP_VERSION="8.5"` selects the UI default. Switch it to 8.6 once a released Phan supports PHP 8.6 (6.0.12; until then only v6-dev does).
+**PHP** - `PHP_BRANCHES=("8.1" "8.2" "8.3" "8.4" "8.5" "8.6")`. Each branch's latest release is resolved from php.net at build time. `DEFAULT_PHP_VERSION="8.6"` selects the UI default (Phan 6.1.0 is the first release that supports PHP 8.6; 5.5.2 does not).
 
-**Phan** - `PHAN_RELEASED_VERSIONS=("5.5.2" "6.0.11")`; the last entry is the UI default. `PHAN_V6_DEV_BRANCH="v6"` is built from git with `internal/make_phar`. Phan 6.x and v6-dev get `minAst: 1.1.3` in the manifest.
+**Phan** - `PHAN_RELEASED_VERSIONS=("5.5.2" "6.0.11" "6.1.0")`; the last entry is the UI default. `PHAN_V6_DEV_BRANCH="v6"` is built from git with `internal/make_phar`. Phan 6.x and v6-dev get `minAst: 1.1.3` in the manifest.
 
 **php-ast** - `AST_VERSIONS=("1.1.2" "1.1.3" "1.1.4")`. `ast_supports_php` decides which PHP versions each is built for: 1.1.2 for PHP < 8.4, 1.1.3 for PHP < 8.6, 1.1.4 for PHP 8.6+. The UI default is the newest ast with a build for `DEFAULT_PHP_VERSION`, and the UI only offers ast versions that have a build for the selected PHP version.
 
